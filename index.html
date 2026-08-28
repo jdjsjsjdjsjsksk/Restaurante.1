@@ -1,1 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nombre de tu restaurante | Restaurante en tu ciudad</title>
+
+  <meta
+    name="description"
+    content="Descubre Nombre de tu restaurante en tu ciudad. Consulta nuestro menú, conoce nuestra historia y reserva tu mesa."
+  >
+
+  <meta name="theme-color" content="#17120e">
+
+  <style>
+    :root {
+      --bg: #0e0b08;
+      --surface: #17110c;
+      --surface-2: #21170f;
+      --text: #fff8ef;
+      --muted: #c7b8a8;
+      --accent: #f0a35b;
+      --accent-2: #ffd39b;
+      --border: rgba(255,255,255,.12);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(240,163,91,.16), transparent 28%),
+        radial-gradient(circle at 10% 50%, rgba(255,211,155,.07), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin-inline: auto;
+    }
+
+    /* NAV */
+
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: .3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(14,11,8,.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-button {
+      padding: 11px 17px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      transition: .25s ease;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.1);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      padding: 120px 0 70px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -180px;
+      top: 15%;
+      background: var(--accent);
+      filter: blur(130px);
+      opacity: .15;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(3.3rem, 8vw, 7rem);
+      line-height: .9;
+      letter-spacing: -.07em;
+      max-width: 800px;
+    }
+
+    .hero-text {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin: 28px 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .button.primary {
+      color: #24170d;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 10px 35px rgba(240,163,91,.18);
+    }
+
+    .button.secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      position: relative;
+      border-radius: 34px;
+      overflow: hidden;
+      transform: rotate(2deg);
+      box-shadow: 0 35px 100px rgba(0,0,0,.45);
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255,211,155,.14),
+        transparent 45%,
+        rgba(0,0,0,.25)
+      );
+    }
+
+    .hero-image img {
+      aspect-ratio: 4 / 5;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.08),
+          rgba(255,255,255,.025)
+        );
+      backdrop-filter: blur(12px);
+      transition: transform .35s ease, border-color .35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,211,155,.35);
+    }
+
+    .card img {
+      border-radius: 18px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .card-content {
+      padding: 22px 12px 12px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 7px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    /* STORY */
+
+    .story {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .story-image {
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .story-image img {
+      aspect-ratio: 4 / 5;
+    }
+
+    .story-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* MENU */
+
+    .menu {
+      display: grid;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-item h3 {
+      font-size: 1.1rem;
+    }
+
+    .menu-item p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .price {
+      white-space: nowrap;
+      color: var(--accent-2);
+      font-weight: 800;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 12px;
+    }
+
+    .gallery img {
+      height: 100%;
+      min-height: 230px;
+      border-radius: 22px;
+      transition: transform .45s ease;
+    }
+
+    .gallery a {
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    .gallery a:hover img {
+      transform: scale(1.04);
+    }
+
+    /* REVIEWS */
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .review {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.035);
+    }
+
+    .stars {
+      color: var(--accent-2);
+      margin-bottom: 16px;
+    }
+
+    .review p {
+      color: var(--muted);
+    }
+
+    .review strong {
+      display: block;
+      margin-top: 20px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(240,163,91,.12), transparent 30%),
+        rgba(255,255,255,.035);
+    }
+
+    .contact-card h3 {
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 45px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-grid,
+      .story,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 45px;
+      }
+
+      .hero-image {
+        max-width: 600px;
+        margin-inline: auto;
+      }
+
+      .cards,
+      .reviews {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery a:first-child {
+        grid-column: span 2;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+
+      .container {
+        width: min(100% - 22px, var(--max));
+      }
+
+      h1 {
+        font-size: clamp(3rem, 18vw, 5rem);
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery a:first-child {
+        grid-column: auto;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="site-header">
+  <div class="container">
+    <nav aria-label="Navegación principal">
+      <a href="#" class="logo">Nombre de tu restaurante</a>
+
+      <ul class="nav-links">
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <a href="#contacto" class="nav-button">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div class="reveal">
+        <p class="eyebrow">Tu ciudad · Tu cocina</p>
+
+        <h1>
+          Nombre de tu restaurante
+        </h1>
+
+        <p class="hero-text">
+          Una experiencia gastronómica pensada para disfrutar,
+          compartir y recordar.
+        </p>
+
+        <div class="actions">
+          <a href="#menu" class="button primary">
+            Ver menú
+          </a>
+
+          <a href="#contacto" class="button secondary">
+            Reservar mesa
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+          alt="Plato servido en un restaurante"
+          loading="eager"
+        >
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ESPECIALIDADES -->
+
+  <section>
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">Nuestra selección</p>
+        <h2>Lo que nuestros clientes vienen a disfrutar.</h2>
+        <p>
+          Presenta aquí los platos o productos más importantes
+          de tu restaurante.
+        </p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"
+            alt="Especialidad de la casa"
+            loading="lazy"
+          >
+
+          <div class="card-content">
+            <h3>Especialidad de la casa</h3>
+            <p>
+              Describe brevemente este plato y por qué es especial.
+            </p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?auto=format&fit=crop&w=800&q=80"
+            alt="Plato principal del restaurante"
+            loading="lazy"
+          >
+
+          <div class="card-content">
+            <h3>Plato destacado</h3>
+            <p>
+              Una descripción corta y atractiva del plato.
+            </p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80"
+            alt="Comida preparada en el restaurante"
+            loading="lazy"
+          >
+
+          <div class="card-content">
+            <h3>Para compartir</h3>
+            <p>
+              Una opción pensada para disfrutar juntos.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HISTORIA -->
+
+  <section id="historia">
+    <div class="container story">
+
+      <div class="story-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85"
+          alt="Interior del restaurante"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="story-text reveal">
+        <p class="eyebrow">Nuestra historia</p>
+
+        <h2>Un lugar hecho para sentirse como en casa.</h2>
+
+        <p>
+          Cuenta aquí la historia real del restaurante.
+          Este espacio permite transmitir personalidad,
+          confianza y cercanía.
+        </p>
+
+        <p>
+          Puedes explicar quién está detrás del negocio,
+          de dónde vienen las recetas o qué hace diferente
+          vuestra cocina.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- MENU -->
+
+  <section id="menu">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">Menú</p>
+        <h2>Descubre nuestra carta.</h2>
+        <p>
+          Sustituye estos ejemplos por los platos y precios reales.
+        </p>
+      </div>
+
+      <div class="menu">
+
+        <article class="menu-item reveal">
+          <div>
+            <h3>Plato de ejemplo</h3>
+            <p>Descripción breve del plato.</p>
+          </div>
+          <span class="price">12 €</span>
+        </article>
+
+        <article class="menu-item reveal">
+          <div>
+            <h3>Plato de ejemplo</h3>
+            <p>Descripción breve del plato.</p>
+          </div>
+          <span class="price">14 €</span>
+        </article>
+
+        <article class="menu-item reveal">
+          <div>
+            <h3>Plato de ejemplo</h3>
+            <p>Descripción breve del plato.</p>
+          </div>
+          <span class="price">16 €</span>
+        </article>
+
+        <article class="menu-item reveal">
+          <div>
+            <h3>Postre de ejemplo</h3>
+            <p>El toque dulce para terminar.</p>
+          </div>
+          <span class="price">6 €</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GALERÍA -->
+
+  <section id="galeria">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">Galería</p>
+        <h2>Así se vive la experiencia.</h2>
+      </div>
+
+      <div class="gallery">
+
+        <a href="#" class="reveal">
+          <img
+            src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=85"
+            alt="Plato del restaurante"
+            loading="lazy"
+          >
+        </a>
+
+        <a href="#" class="reveal">
+          <img
+            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=85"
+            alt="Interior del restaurante"
+            loading="lazy"
+          >
+        </a>
+
+        <a href="#" class="reveal">
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=85"
+            alt="Mesas del restaurante"
+            loading="lazy"
+          >
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OPINIONES -->
+
+  <section>
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">Opiniones</p>
+        <h2>Lo que dicen nuestros clientes.</h2>
+      </div>
+
+      <div class="reviews">
+
+        <article class="review reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <p>
+            “Escribe aquí una opinión real de un cliente.”
+          </p>
+          <strong>Nombre del cliente</strong>
+        </article>
+
+        <article class="review reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <p>
+            “Otra opinión real que transmita confianza.”
+          </p>
+          <strong>Nombre del cliente</strong>
+        </article>
+
+        <article class="review reveal">
+          <div class="stars" aria-label="5 estrellas">★★★★★</div>
+          <p>
+            “Una tercera opinión auténtica del restaurante.”
+          </p>
+          <strong>Nombre del cliente</strong>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACTO -->
+
+  <section id="contacto">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">Visítanos</p>
+        <h2>Tu próxima comida empieza aquí.</h2>
+      </div>
+
+      <div class="contact">
+
+        <div class="contact-card reveal">
+          <h3>Encuéntranos</h3>
+
+          <p><strong>Dirección:</strong> Tu dirección</p>
+          <p><strong>Ciudad:</strong> Tu ciudad</p>
+          <p><strong>Teléfono:</strong> Tu teléfono</p>
+          <p><strong>Email:</strong> Tu email</p>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>Horario</h3>
+
+          <p>Lunes — Cerrado</p>
+          <p>Martes — Domingo: 13:00 — 23:30</p>
+
+          <br>
+
+          <a href="#" class="button primary">
+            Reservar mesa
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="container footer-inner">
+
+    <p>
+      © <span id="year"></span> Nombre de tu restaurante
+    </p>
+
+    <p>
+      Tu ciudad · Tu cocina · Tu historia
+    </p>
+
+  </div>
+</footer>
+
+
+<script>
+
+  /* HEADER */
+
+  const header = document.getElementById("site-header");
+
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 30);
+  });
+
+
+  /* REVEAL ON SCROLL */
+
+  const elements = document.querySelectorAll(".reveal");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+  elements.forEach((element) => {
+    observer.observe(element);
+  });
+
+
+  /* YEAR */
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
